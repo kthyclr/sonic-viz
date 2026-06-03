@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SONIC-VIZ // Audio Visualizer</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <canvas id="mainCanvas"></canvas>
+        <div class="ui-overlay">
+            <header>
+                <h1>SONIC-VIZ <span class="version">v1.0</span></h1>
+                <div class="beat-indicator" id="beatDot"></div>
+            </header>
+            <div class="controls-container">
+                <section class="control-group">
+                    <h3>AUDIO SOURCE</h3>
+                    <div class="button-row">
+                        <button id="micBtn" class="btn secondary">Microphone</button>
+                        <label for="fileInput" class="btn secondary">
+                            Upload File
+                            <input type="file" id="fileInput" accept="audio/*">
+                        </label>
+                    </div>
+                    <div id="fileInfo" class="status-text">No file loaded</div>
+                    <audio id="audioPlayer" crossorigin="anonymous"></audio>
+                </section>
+                <section class="control-group">
+                    <h3>VISUAL MODE</h3>
+                    <select id="modeSelect">
+                        <option value="bars">Frequency Spectrum (Bars)</option>
+                        <option value="circle">Radial Pulse (Circle)</option>
+                        <option value="waveform">Oscilloscope (Wave)</option>
+                        <option value="particles">Cosmic Dust (Particles)</option>
+                        <option value="geometric">Fractal Geometry</option>
+                    </select>
+                </section>
+                <section class="control-group">
+                    <h3>SETTINGS</h3>
+                    <div class="slider-item">
+                        <label>Sensitivity</label>
+                        <input type="range" id="sensitivity" min="1" max="10" step="0.1" value="5">
+                    </div>
+                    <div class="slider-item">
+                        <label>Color Theme</label>
+                        <div class="theme-dots">
+                            <div class="dot active" data-theme="neon" style="background: #00f2ff;"></div>
+                            <div class="dot" data-theme="sunset" style="background: #ff0055;"></div>
+                            <div class="dot" data-theme="emerald" style="background: #00ff88;"></div>
+                            <div class="dot" data-theme="gold" style="background: #ffcc00;"></div>
+                        </div>
+                    </div>
+                </section>
+                <div class="playback-controls" id="playbackContainer" style="display: none;">
+                    <button id="playPauseBtn" class="btn primary">Play</button>
+                    <button id="resetBtn" class="btn">Reset</button>
+                </div>
+            </div>
+        </div>
+        <div id="welcomeScreen" class="modal">
+            <div class="modal-content">
+                <h2>READY FOR LIFT OFF?</h2>
+                <p>To begin the visualization, please select an audio source.</p>
+                <button id="initBtn" class="btn primary large">INITIALIZE ENGINE</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/audio-manager.js"></script>
+    <script src="js/visualizers.js"></script>
+    <script src="js/ui-controller.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
